@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, Users, Edit3, MessageCircle, Heart, ArrowRight, Grid, Flame, Layers } from 'lucide-react';
+import { Sparkles, Users, Edit3, MessageCircle, Heart, ArrowRight, Grid, Flame, Layers, RotateCw, Waves } from 'lucide-react';
 
 export function Home() {
   return (
@@ -192,6 +192,66 @@ export function Home() {
             }}
           >
             <span>Play Uno ni Les</span>
+            <ArrowRight size={16} />
+          </Link>
+        </div>
+
+        {/* Game 6: Wheel ni Les */}
+        <div className="hub-game-card highlight">
+          <div className="hub-card-header">
+            <div className="hub-game-icon wheel" style={{ backgroundColor: '#EDE9FE', borderRadius: '12px', padding: '8px' }}>
+              <RotateCw size={28} color="#7C3AED" />
+            </div>
+            <span className="hub-tag new" style={{ backgroundColor: '#7C3AED', color: '#FFF' }}>New Game!</span>
+          </div>
+
+          <h3 className="hub-game-title">Wheel ni Les</h3>
+          <p className="hub-game-desc">
+            Spin the 3D wheel of names! Add your names, spin, and let the wheel pick a random winner.
+          </p>
+
+          <Link
+            to="/wheel"
+            className="btn btn-primary btn-block"
+            style={{
+              padding: '0.85rem',
+              fontSize: '0.95rem',
+              marginTop: 'auto',
+              backgroundColor: '#7C3AED',
+              borderColor: '#7C3AED'
+            }}
+          >
+            <span>Spin Wheel ni Les</span>
+            <ArrowRight size={16} />
+          </Link>
+        </div>
+
+        {/* Game 7: Sinking Floor ni Les */}
+        <div className="hub-game-card highlight">
+          <div className="hub-card-header">
+            <div className="hub-game-icon" style={{ backgroundColor: '#E0F2FE', borderRadius: '12px', padding: '8px' }}>
+              <Waves size={28} color="#0284C7" />
+            </div>
+            <span className="hub-tag new" style={{ backgroundColor: '#0284C7', color: '#FFF' }}>New Game!</span>
+          </div>
+
+          <h3 className="hub-game-title">Sinking Floor ni Les</h3>
+          <p className="hub-game-desc">
+            Type the longest valid answer for each random category to build your tower higher — shortest word sinks!
+          </p>
+
+          <Link
+            to="/sinking-floor"
+            className="btn btn-primary btn-block"
+            style={{
+              padding: '0.85rem',
+              fontSize: '0.95rem',
+              marginTop: 'auto',
+              backgroundColor: '#0284C7',
+              borderColor: '#0284C7'
+            }}
+          >
+            <span>Play Sinking Floor</span>
             <ArrowRight size={16} />
           </Link>
         </div>
