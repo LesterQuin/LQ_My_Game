@@ -165,23 +165,23 @@ export function DrawGame({
   }
 
   // =========================================================================
-  // Active Game Screen (Selecting Word, Drawing, Intermission)
+  // Active Game Screen (Skribbl.io Style)
   // =========================================================================
   return (
-    <div className="draw-game-wrapper">
+    <div className="draw-game-wrapper skribbl-theme">
       {/* Word Selection Overlay for Drawer */}
       {status === 'SELECTING_WORD' && isDrawer && (
         <div className="modal-backdrop">
           <div className="modal-card word-select-modal">
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
-              <Edit3 size={24} color="var(--accent-terracotta)" />
-              <h3 style={{ fontSize: '1.5rem', fontWeight: 700 }}>Choose a Word to Draw</h3>
+              <Edit3 size={24} color="#2563EB" />
+              <h3 style={{ fontSize: '1.5rem', fontWeight: 800 }}>Choose a word!</h3>
             </div>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginBottom: '1.25rem' }}>
               {(() => {
                 const summary = getCategoriesSummary(roomState.selectedCategory);
                 return summary.isAll
-                  ? 'Pick the word you want to sketch. Others will try to guess it!'
+                  ? 'Pick a word to draw. Other players will try to guess it!'
                   : `Active Categories: ${summary.title}. Pick one to sketch!`;
               })()}
             </p>
@@ -202,14 +202,6 @@ export function DrawGame({
         </div>
       )}
 
-      {/* Waiting for Drawer to select word */}
-      {status === 'SELECTING_WORD' && !isDrawer && (
-        <div className="selection-waiting-banner">
-          <Edit3 size={18} className="spin-slow" />
-          <span><strong>{currentDrawer?.name}</strong> is choosing a secret word to draw...</span>
-        </div>
-      )}
-
       {/* Round Reveal Intermission */}
       {status === 'ROUND_REVEAL' && (
         <div className="modal-backdrop intermission">
@@ -218,16 +210,15 @@ export function DrawGame({
               Round Over!
             </h3>
             <div style={{ fontSize: '0.95rem', color: 'var(--text-muted)', marginBottom: '0.75rem' }}>
-              The secret word was:
+              The word was:
             </div>
             <div className="revealed-word-badge">
-              "{lastRevealedWord || currentWord}"
+              {lastRevealedWord || currentWord}
             </div>
             {currentDrawer && (
               <div className="drawer-round-summary-badge">
-                <span>🎨 Drawer <strong>{currentDrawer.name}</strong> earned </span>
+                <span>🎨 <strong>{currentDrawer.name}</strong> earned </span>
                 <strong className="drawer-earned-pts">+{currentDrawer.roundScore || 0} pts</strong>
-                <span> from correct guesses!</span>
               </div>
             )}
             <p style={{ fontSize: '0.85rem', color: 'var(--text-light)', marginTop: '1rem' }}>
@@ -237,59 +228,70 @@ export function DrawGame({
         </div>
       )}
 
-      {/* Top Game Bar */}
-      <div className="draw-header-bar">
-        {/* Round Badge */}
-        <div className="draw-badge round">
-          <span>Round {currentRound} of {totalRounds}</span>
+      {/* Skribbl.io Blue Arena Container */}
+      <div className="skribbl-arena">
+        {/* Top White Skribbl Header Bar */}
+        <div className="draw-header-bar skribbl-header">
+          {/* Left: Timer Clock + Round */}
+          <div className="skribbl-header-left">
+            <div className={`skribbl-clock ${timerRemaining <= 10 ? 'danger-pulse' : ''}`} title="Time Remaining">
+              <span>{timerRemaining}</span>
+            </div>
+            <div className="draw-badge round">
+              <span>Round {currentRound} of {totalRounds}</span>
+            </div>
+          </div>
+
+          {/* Center: Word / Underscore Hints */}
+          <div className="draw-word-center">
+            {status === 'SELECTING_WORD' && !isDrawer ? (
+              <div className="guesser-word-pill hint">
+                <span style={{ fontWeight: 700, color: '#2563EB' }}>
+                  ✏️ {currentDrawer?.name} is choosing a word...
+                </span>
+              </div>
+            ) : isDrawer ? (
+              <div className="drawer-word-pill">
+                <span className="pill-prefix">DRAW:</span>
+                <strong className="pill-word">{currentWord}</strong>
+                {currentCategory && <span className="pill-cat">({currentCategory})</span>}
+                {status === 'DRAWING' && onGiveHint && (
+                  <button
+                    type="button"
+                    onClick={onGiveHint}
+                    className="btn-give-hint"
+                    title="Reveal a random letter hint for guessers"
+                  >
+                    <Lightbulb size={14} />
+                    <span>Hint</span>
+                  </button>
+                )}
+              </div>
+            ) : hasGuessed ? (
+              <div className="guesser-word-pill guessed">
+                <CheckCircle2 size={16} color="#16A34A" />
+                <strong className="pill-word">{currentWord}</strong>
+                <span className="pill-cat">(Guessed!)</span>
+              </div>
+            ) : (
+              <div className="guesser-word-pill hint">
+                <span className="hint-letters">{wordHint || '_ _ _ _ _'}</span>
+                {wordLength > 0 && <sup className="skribbl-word-len">{wordLength}</sup>}
+                {currentCategory && <span className="pill-cat">[{currentCategory}]</span>}
+              </div>
+            )}
+          </div>
+
+          {/* Right: Role Pill */}
+          <div className="skribbl-header-right">
+            <span className={`skribbl-role-tag ${isDrawer ? 'drawer' : 'guesser'}`}>
+              {isDrawer ? '🎨 Drawing' : '🔍 Guessing'}
+            </span>
+          </div>
         </div>
 
-        {/* Word Display / Word Hint */}
-        <div className="draw-word-center">
-          {isDrawer ? (
-            <div className="drawer-word-pill">
-              <span className="pill-prefix">DRAW THIS:</span>
-              <strong className="pill-word">{currentWord}</strong>
-              {currentCategory && <span className="pill-cat">({currentCategory})</span>}
-              {status === 'DRAWING' && onGiveHint && (
-                <button
-                  type="button"
-                  onClick={onGiveHint}
-                  className="btn-give-hint"
-                  title="Reveal a random letter hint for guessers"
-                >
-                  <Lightbulb size={14} />
-                  <span>Give Hint</span>
-                </button>
-              )}
-            </div>
-          ) : hasGuessed ? (
-            <div className="guesser-word-pill guessed">
-              <CheckCircle2 size={16} color="var(--accent-sage)" />
-              <strong className="pill-word">{currentWord}</strong>
-              <span className="pill-cat">(Guessed!)</span>
-            </div>
-          ) : (
-            <div className="guesser-word-pill hint">
-              <span className="hint-letters">{wordHint || '_ _ _ _ _'}</span>
-              {wordLength > 0 && <span className="hint-count">({wordLength} letters)</span>}
-              {currentCategory && <span className="pill-cat">[{currentCategory}]</span>}
-            </div>
-          )}
-        </div>
-
-        {/* Round Timer Countdown */}
-        <div className={`draw-badge timer ${timerRemaining <= 10 ? 'danger-pulse' : ''}`}>
-          <Clock size={16} />
-          <span>{timerRemaining}s</span>
-        </div>
-      </div>
-
-      {/* Main Studio Drafting Easel Table */}
-      <div className="draw-studio-table">
-        {/* Main 3-Column / Responsive Game Layout */}
-        <div className="draw-layout-grid" style={{ position: 'relative', zIndex: 2 }}>
-          {/* Left Column: Player Leaderboard */}
+        {/* Main 3-Column Skribbl Layout: Players | Canvas + Tools | Chat */}
+        <div className="draw-layout-grid">
           <div className="draw-col-scoreboard">
             <ScoreBoard
               players={players}
@@ -298,7 +300,6 @@ export function DrawGame({
             />
           </div>
 
-          {/* Center Column: Live Drawing Canvas */}
           <div className="draw-col-canvas">
             <DrawingCanvas
               isDrawer={isDrawer && status === 'DRAWING'}
@@ -309,7 +310,6 @@ export function DrawGame({
             />
           </div>
 
-          {/* Right Column: Live Guess Chat */}
           <div className="draw-col-chat">
             <GuessChat
               messages={messages}

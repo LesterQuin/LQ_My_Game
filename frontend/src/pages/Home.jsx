@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, Users, Edit3, MessageCircle, Heart, ArrowRight, Grid, Flame, Layers, RotateCw, Waves } from 'lucide-react';
+import { Sparkles, Users, Edit3, MessageCircle, Heart, ArrowRight, Grid, Flame, Layers, RotateCw, Waves, Search } from 'lucide-react';
 
 export function Home() {
   return (
@@ -252,6 +252,36 @@ export function Home() {
             }}
           >
             <span>Play Sinking Floor</span>
+            <ArrowRight size={16} />
+          </Link>
+        </div>
+
+        {/* Game 8: Spy si Les */}
+        <div className="hub-game-card highlight">
+          <div className="hub-card-header">
+            <div className="hub-game-icon" style={{ backgroundColor: '#EDE9FE', borderRadius: '12px', padding: '8px' }}>
+              <Search size={28} color="#6D28D9" />
+            </div>
+            <span className="hub-tag new" style={{ backgroundColor: '#6D28D9', color: '#FFF' }}>New Game!</span>
+          </div>
+
+          <h3 className="hub-game-title">Spy si Les</h3>
+          <p className="hub-game-desc">
+            Describe your secret word without giving it away! 1 player has a different word — spot the Spy and vote them out!
+          </p>
+
+          <Link
+            to="/spy"
+            className="btn btn-primary btn-block"
+            style={{
+              padding: '0.85rem',
+              fontSize: '0.95rem',
+              marginTop: 'auto',
+              backgroundColor: '#6D28D9',
+              borderColor: '#6D28D9'
+            }}
+          >
+            <span>Play Spy si Les</span>
             <ArrowRight size={16} />
           </Link>
         </div>

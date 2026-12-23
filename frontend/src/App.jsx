@@ -13,6 +13,7 @@ import { MatinikGame } from './pages/MatinikGame.jsx';
 import { UnoGame } from './pages/UnoGame.jsx';
 import { WheelGame } from './pages/WheelGame.jsx';
 import { SinkingFloorGame } from './pages/SinkingFloorGame.jsx';
+import { SpyGame } from './pages/SpyGame.jsx';
 import { useGameSocket } from './hooks/useGameSocket.js';
 import { getSessionData } from './utils/session.js';
 
@@ -169,6 +170,8 @@ function MainApp() {
           <Route path="/wheel" element={<WheelGame />} />
           <Route path="/sinking-floor" element={<SinkingFloorGame />} />
           <Route path="/sinking-floor/:initialRoom" element={<SinkingFloorGame />} />
+          <Route path="/spy" element={<SpyGame />} />
+          <Route path="/spy/:initialRoom" element={<SpyGame />} />
           <Route path="/uno" element={<UnoGame />} />
           <Route path="/uno/:initialRoom" element={<UnoGame />} />
           <Route path="/join" element={<JoinGame onJoinRoom={joinRoom} />} />
