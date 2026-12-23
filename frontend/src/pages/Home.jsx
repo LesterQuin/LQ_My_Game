@@ -63,7 +63,7 @@ export function Home() {
 
           <h3 className="hub-game-title">Comfort ni Les</h3>
           <p className="hub-game-desc">
-            A warm 120-question conversation deck in Tagalog and English. Connect, listen, and share heartfelt thoughts.
+            Deep talks o chika time? 120 questions para mag-open up, tumawa, at umiyak (nang konti). Bawal KJ!
           </p>
 
           <Link
@@ -82,12 +82,12 @@ export function Home() {
             <div className="hub-game-icon draw">
               <Edit3 size={28} color="#2A9D8F" />
             </div>
-            <span className="hub-tag new">New Game!</span>
+            <span className="hub-tag">Drawing</span>
           </div>
 
           <h3 className="hub-game-title">Draw mo Ayusin mo</h3>
           <p className="hub-game-desc">
-            Pictionary-style fun! Take turns drawing on your screen while others guess the English word against the clock.
+            Stick-figure artist ka ba? Drawing mo kahit mukhang patatas, basta mahulaan ng tropa bago maubos ang oras!
           </p>
 
           <Link
@@ -112,12 +112,12 @@ export function Home() {
             <div className="hub-game-icon tictac">
               <Grid size={28} color="#E76F51" />
             </div>
-            <span className="hub-tag new">1 vs AI / 2 Players</span>
+            <span className="hub-tag">Strategy</span>
           </div>
 
           <h3 className="hub-game-title">Tic-Tok-Too</h3>
           <p className="hub-game-desc">
-            Classic 3x3 strategy! Play online with a friend via link or challenge the smart computer.
+            3x3 lang pero nakakasira ng pagkakaibigan! Talunin ang tropa o subukan kung kaya mo ang matalinong AI.
           </p>
 
           <Link
@@ -142,12 +142,12 @@ export function Home() {
             <div className="hub-game-icon matinik" style={{ backgroundColor: 'rgba(217, 107, 67, 0.15)', borderRadius: '12px', padding: '8px' }}>
               <Flame size={28} color="#D96B43" />
             </div>
-            <span className="hub-tag new">New Math Duel!</span>
+            <span className="hub-tag">Math Duel</span>
           </div>
 
           <h3 className="hub-game-title">Matinick si Les</h3>
           <p className="hub-game-desc">
-            Fast mental math race! Secretly pick your numbers, reveal the random operation, and buzz in the answer first.
+            Mabilis sa math o mabilis lang manghula? Piliin ang numbers, abangan ang operation, at unahan sa pag-buzz!
           </p>
 
           <Link
@@ -172,12 +172,12 @@ export function Home() {
             <div className="hub-game-icon uno" style={{ backgroundColor: '#FEE2E2', borderRadius: '12px', padding: '8px' }}>
               <Layers size={28} color="#DC2626" />
             </div>
-            <span className="hub-tag new" style={{ backgroundColor: '#DC2626', color: '#FFF' }}>New Game!</span>
+            <span className="hub-tag">Card Game</span>
           </div>
 
           <h3 className="hub-game-title">Uno ni Les</h3>
           <p className="hub-game-desc">
-            Classic Uno card game! Match by color or number, play Wild and action cards, and shout "UNO!" before anyone catches you!
+            Ready na bang masira ang barkada? Mag-stack ng +2 at +4, mang-asar sa chat, at sumigaw ng "UNO!" bago mahuli!
           </p>
 
           <Link
@@ -202,12 +202,12 @@ export function Home() {
             <div className="hub-game-icon wheel" style={{ backgroundColor: '#EDE9FE', borderRadius: '12px', padding: '8px' }}>
               <RotateCw size={28} color="#7C3AED" />
             </div>
-            <span className="hub-tag new" style={{ backgroundColor: '#7C3AED', color: '#FFF' }}>New Game!</span>
+            <span className="hub-tag">3D Roulette</span>
           </div>
 
           <h3 className="hub-game-title">Wheel ni Les</h3>
           <p className="hub-game-desc">
-            Spin the 3D wheel of names! Add your names, spin, and let the wheel pick a random winner.
+            Sino ang manlilibre o maghuhugas ng pinggan? Paikutin ang 3D roulette at hayaan ang tadhana ang pumili!
           </p>
 
           <Link
@@ -232,12 +232,12 @@ export function Home() {
             <div className="hub-game-icon" style={{ backgroundColor: '#E0F2FE', borderRadius: '12px', padding: '8px' }}>
               <Waves size={28} color="#0284C7" />
             </div>
-            <span className="hub-tag new" style={{ backgroundColor: '#0284C7', color: '#FFF' }}>New Game!</span>
+            <span className="hub-tag">Word Survival</span>
           </div>
 
           <h3 className="hub-game-title">Sinking Floor ni Les</h3>
           <p className="hub-game-desc">
-            Type the longest valid answer for each random category to build your tower higher — shortest word sinks!
+            Mag-type ng pinakamahabang sagot para tumaas ang tore mo — ang maikli ang sagot, lunod sa tubig!
           </p>
 
           <Link
@@ -262,12 +262,12 @@ export function Home() {
             <div className="hub-game-icon" style={{ backgroundColor: '#EDE9FE', borderRadius: '12px', padding: '8px' }}>
               <Search size={28} color="#6D28D9" />
             </div>
-            <span className="hub-tag new" style={{ backgroundColor: '#6D28D9', color: '#FFF' }}>New Game!</span>
+            <span className="hub-tag">Social Deduction</span>
           </div>
 
           <h3 className="hub-game-title">Spy si Les</h3>
           <p className="hub-game-desc">
-            Describe your secret word without giving it away! 1 player has a different word — spot the Spy and vote them out!
+            May traydor sa tropa! Magbigay ng clue pero 'wag pahalata — pag mali ang boto niyo, panalo ang Spy!
           </p>
 
           <Link
